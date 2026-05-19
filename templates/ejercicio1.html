@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ejercicio 1</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body class="page-body">
+    <div class="card-box">
+        <h1>Calculo de compras</h1>
+
+        <form method="POST">
+            <label>Ingresa tu nombre</label>
+            <input type="text" name="nombre" required>
+
+            <label>Ingresa tu edad</label>
+            <input type="number" name="edad" required>
+
+            <label>Ingresa la cantidad de tarros de pintura a comprar</label>
+            <input type="number" name="cantidad" required>
+
+            <div class="button-group">
+                <button type="submit">Calcular</button>
+            </div>
+        </form>
+
+        {% if error %}
+            <p class="error-text">{{ error }}</p>
+        {% endif %}
+
+        {% if total_sin_descuento is not none %}
+            <div class="result-box">
+                <p>Nombre del cliente: {{ nombre }}</p>
+                <p>Total sin descuento: {{ total_sin_descuento }}</p>
+                <p>El descuento es : {{ descuento }}</p>
+                <p>El total a pagar es de : {{ total_pagar }}</p>
+            </div>
+        {% endif %}
+
+        <div class="extra-actions">
+            <a href="{{ url_for('inicio') }}" class="link-button">Volver al menú principal</a>
+            <a href="{{ url_for('ejercicio1') }}" class="link-button secondary-link">Consultar otro</a>
+        </div>
+    </div>
+</body>
+</html>
